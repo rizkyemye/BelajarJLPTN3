@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3f6fb">
+<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <title>Bunpou · 日本語 N3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../ikon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#3b5bff">
-<link rel="stylesheet" href="../aset/tz.css?v=1">
+<link rel="stylesheet" href="../aset/tz.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -24,7 +23,7 @@
 <div class="kartu" style="margin-bottom:12px">
   <div style="display:flex;justify-content:space-between;align-items:baseline">
     <div class="label">Progres bunpou</div>
-    <div style="font-size:12.5px;color:var(--redup)"><b id="selesaiN">0</b>/<span id="totalN">0</span></div>
+    <div class="kecil"><b id="selesaiN" style="color:var(--tinta)">0</b> / <span id="totalN">0</span> pola</div>
   </div>
   <div class="prog" style="margin-top:8px"><i id="progBunpou" style="width:0%"></i></div>
 </div>
@@ -34,16 +33,8 @@
 
 </div>
 
-<nav class="nav" style="--i:4">
-  <span class="nav-tanda"></span>
-  <a href="index.html" class=""><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg></span><em>Beranda</em></a>
-  <a href="belajar.html" class=""><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.6 4 4.8v13c3.5-.2 6 .2 8 1.7"/><path d="M12 6.5C14 5 16.5 4.6 20 4.8v13c-3.5-.2-6 .2-8 1.7"/><path d="M12 6.5v13"/></svg></span><em>Kosakata</em></a>
-  <a href="tryout.html" class=""><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span><em>Try out</em></a>
-  <a href="kanji-daftar.html" class=""><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8L12 4.2 20.5 8 12 11.8z" fill="currentColor" fill-opacity=".16"/><path d="M3.5 13L12 16.8 20.5 13"/><path d="M3.5 17.6L12 21.4 20.5 17.6"/></svg></span><em>Kanji</em></a>
-  <a href="bunpou.html" class="aktif"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.2-2.9-.5L4 20.8l1.2-3.5C4.1 15.9 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z" fill="currentColor" fill-opacity=".14"/><path d="M8.6 12h6.8M8.6 9.3h4.4"/></svg></span><em>Bunpou</em></a>
-</nav>
 
-<script src="../aset/tz.js?v=1"></script>
+<script src="../aset/tz.js?v=3"></script>
 <script>
 let semua = [], temaAktif = 'semua';
 
@@ -60,13 +51,17 @@ let semua = [], temaAktif = 'semua';
 
 function selesaiMap() { return TZ.baca('bunpouSelesai', {}); }
 
+function hitung() {
+  const sm = selesaiMap();
+  const n = semua.filter(x => sm[x.pola]).length;
+  document.getElementById('selesaiN').textContent = n;
+  document.getElementById('totalN').textContent = semua.length;
+  document.getElementById('progBunpou').style.width = Math.round(n / (semua.length || 1) * 100) + '%';
+}
+
 function gambar() {
   const sm = selesaiMap();
-  const total = semua.length;
-  const n = Object.keys(sm).filter(k => sm[k]).length;
-  document.getElementById('selesaiN').textContent = n;
-  document.getElementById('totalN').textContent = total;
-  document.getElementById('progBunpou').style.width = Math.round(n / total * 100) + '%';
+  hitung();
   const d = semua.filter(x => {
     if (temaAktif === 'semua') return true;
     if (temaAktif === 'belum') return !sm[x.pola];
@@ -74,44 +69,39 @@ function gambar() {
     return x.tema_id === temaAktif;
   });
   document.getElementById('jml').textContent = d.length + ' pola';
-  document.getElementById('daftar').innerHTML = d.map((x, i) => `
-<details class="akordeon">
-  <summary style="display:block">
-    <div style="display:flex;align-items:flex-start;gap:10px">
-      <div style="flex:1">
-        <div style="font-size:17px;font-weight:700;letter-spacing:-.01em">${TZ.esc(x.pola)}</div>
-        <div style="font-size:13px;color:var(--tinta2);margin-top:3px">${TZ.esc(x.arti)}</div>
-        ${x.contoh_jp ? `<div style="font-size:12.5px;color:var(--redup);margin-top:6px">
-          ${TZ.esc(x.contoh_jp)}</div>` : ''}
-      </div>
-      <span class="badge" style="flex:0 0 auto">${TZ.esc(x.tema_id||'')}</span>
-    </div>
+  document.getElementById('daftar').innerHTML = d.map((x) => `
+<details class="akordeon${sm[x.pola] ? ' selesai' : ''}">
+  <summary>
+    <div class="pola-j">${TZ.esc(x.pola)}</div>
+    <div style="font-size:14px;color:var(--tinta2);margin-top:2px">${TZ.esc(x.arti)}</div>
+    ${x.tema_id ? `<span class="badge k" style="margin-top:8px">${TZ.esc(x.tema_id)}</span>` : ''}
   </summary>
   <div class="isi">
-    ${x.rumus ? `<div class="kecil" style="margin-bottom:8px">
-      rumus · <kbd>${TZ.esc(x.rumus)}</kbd></div>` : ''}
+    ${x.rumus ? `<div class="kecil" style="margin-bottom:8px">rumus · <kbd>${TZ.esc(x.rumus)}</kbd></div>` : ''}
     ${x.penjelasan ? `<div style="margin-bottom:10px">${TZ.esc(x.penjelasan)}</div>` : ''}
     ${x.contoh_jp ? `<div class="contoh">${TZ.esc(x.contoh_jp)}
-      <span class="id">${TZ.esc(x.contoh_id||'')}</span></div>` : ''}
-    <div class="grid2" style="margin-top:12px">
-      ${x.contoh_jp ? `<button class="btn g"
-        onclick="TZ.ucap('${TZ.esc(x.contoh_jp).replace(/'/g, "\'")}')">▶ Dengarkan</button>` : '<span></span>'}
+      <span class="id">${TZ.esc(x.contoh_id || '')}</span></div>` : ''}
+    <div class="grid2" style="margin-top:14px">
+      ${x.contoh_jp ? `<button class="btn g" data-ucap="${TZ.esc(x.contoh_jp)}" onclick="TZ.ucap(this.dataset.ucap)">▶ Dengarkan</button>` : '<span></span>'}
       <button class="btn ${sm[x.pola] ? 'g' : 'p'}" onclick="tandaiBunpou(this)" data-pola="${TZ.esc(x.pola)}">
         ${sm[x.pola] ? '✓ Selesai' : 'Tandai selesai'}</button>
     </div>
   </div>
-</details>`).join('');
+</details>`).join('') || '<div class="kartu"><div class="kosong">Tidak ada pola di filter ini.</div></div>';
 }
 
+// ubah di tempat — dulu seluruh daftar digambar ulang, akordeon yang terbuka ikut tertutup
 function tandaiBunpou(tombol) {
   const pola = tombol.dataset.pola;
   const sm = selesaiMap();
   sm[pola] = !sm[pola];
+  if (!sm[pola]) delete sm[pola];
   TZ.simpan('bunpouSelesai', sm);
   tombol.textContent = sm[pola] ? '✓ Selesai' : 'Tandai selesai';
   tombol.classList.toggle('p', !sm[pola]);
   tombol.classList.toggle('g', !!sm[pola]);
-  gambar();
+  tombol.closest('.akordeon').classList.toggle('selesai', !!sm[pola]);
+  hitung();
 }
 
 function saring(t, tombol) {

@@ -7,7 +7,7 @@
    · aset (css/js/svg/png) → pakai simpanan dulu, perbarui di latar belakang
    ============================================================================ */
 
-const VERSI = 'n3-v5';
+const VERSI = 'n3-v6';
 
 const INTI = [
   './',
@@ -22,7 +22,9 @@ const INTI = [
   './n3/bunpou.html',
   './n3/dokkai.html',
   './n3/choukai.html',
-  './aset/desain.css',
+  './aset/situs.css',
+  './aset/tz.css',
+  './aset/tz.js',
   './aset/splash.js',
   './manifest.webmanifest',
   './ikon-192.png'
@@ -66,6 +68,8 @@ self.addEventListener('fetch', (e) => {
 
   /* konfig (kunci Supabase) & file .js inti: SELALU ambil dari jaringan dulu,
      cache hanya kalau offline — supaya perubahan di repo langsung kebaca */
+  if (/\.mp3(\?|$)/.test(req.url)) return;
+
   const selalubaru = /konfig\.js|sesi\.js$/.test(req.url);
 
   if (selalubaru) {
@@ -84,7 +88,10 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.match(req).then((r) => {
       const ambil = fetch(req).then((res) => {
-        if (res && res.status === 200) caches.open(VERSI).then((c) => c.put(req, res.clone()));
+        if (res && res.status === 200) {
+          const salinan = res.clone();
+          caches.open(VERSI).then((c) => c.put(req, salinan));
+        }
         return res;
       }).catch(() => r);
       return r || ambil;

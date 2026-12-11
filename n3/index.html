@@ -3,133 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3f6fb">
+<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <title>Beranda · 日本語 N3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../ikon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#3b5bff">
-<link rel="stylesheet" href="../aset/tz.css?v=1">
+<link rel="stylesheet" href="../aset/tz.css?v=3">
 </head>
 <body>
 <div class="wrap">
-<div class="atas"><a class="kembali" href="index.html">‹</a><h1>Beranda</h1><div class="kanan">N3</div></div>
+<div class="atas"><a class="kembali" href="../index.html" aria-label="Halaman depan">‹</a><h1>日本語</h1><div class="kanan">N3</div></div>
 
-<div class="kartu biru">
-  <div class="label">Hari ini</div>
+<section class="kartu biru salam">
+  <div class="label" id="temaLabel">Hari ini</div>
   <div class="judul-besar" id="sapa">Selamat belajar</div>
   <div class="sub" id="sub">memuat…</div>
-  <div class="prog" style="margin:16px 0 6px"><i id="bar" style="width:0%"></i></div>
-  <div class="kecil" id="progtxt" style="color:rgba(255,255,255,.8)">—</div>
-  <button class="btn" style="margin-top:16px;background:#fff;color:#2b45d6;border:0"
-    onclick="location.href='belajar.html'">Lanjut belajar</button>
-</div>
+  <div class="prog" style="margin:18px 0 8px"><i id="bar" style="width:0%"></i></div>
+  <div class="kecil" id="progtxt">—</div>
+  <div class="aksi">
+    <a class="btn terang" href="belajar.html">Lanjut belajar</a>
+    <a class="btn garis" href="review.html" id="tblReview">Review</a>
+  </div>
+</section>
 
-<div class="grid2" style="margin-bottom:14px">
-  <div class="kartu" style="margin:0"><div class="label">Dikuasai</div>
-    <div style="font-size:24px;font-weight:700" id="hafal">0</div>
-    <div class="kecil">kata</div></div>
-  <div class="kartu" style="margin:0"><div class="label">Beruntun</div>
-    <div style="font-size:24px;font-weight:700" id="streak">0</div>
-    <div class="kecil">hari</div></div>
+<div class="stat3">
+  <div class="shu"><b id="streak">0</b><small>hari beruntun</small></div>
+  <div><b id="hafal">0</b><small>kata dikuasai</small></div>
+  <div><b id="kanjiHafal">0</b><small>kanji hafal</small></div>
 </div>
 
 <div class="kal">
   <div class="kal-atas">
     <div>
-      <div class="kal-label">Kalender belajar</div>
-      <div class="kal-angka"><b id="totalJam">0</b> jam · <b id="totalHari">0</b> hari</div>
+      <div class="kal-label">21 hari terakhir</div>
+      <div class="kal-angka"><b id="totalJam">0</b> jam · <b id="totalHari">0</b> hari aktif</div>
     </div>
-    <div class="kal-rata"><b id="rata">0</b><small>mnt/hari</small></div>
+    <div class="kal-rata"><b id="rata">0</b><small>menit / hari aktif</small></div>
   </div>
   <div class="kal-strip" id="strip"></div>
 </div>
 
-<div class="label" style="margin:18px 0 10px">Latihan</div>
-<a class="baris" href="belajar.html"><span class="ik h">単</span>
-  <span><b>Kosakata</b><small id="jmlkata">1.560 kata</small></span><span class="p">›</span></a>
-<a class="baris" href="kanji-daftar.html"><span class="ik k">漢</span>
-  <span><b>Kanji</b><small id="jmlkanji">422 huruf</small></span><span class="p">›</span></a>
-<a class="baris" href="bunpou.html"><span class="ik u">文</span>
-  <span><b>Bunpou</b><small>129 pola</small></span><span class="p">›</span></a>
+<div class="label bagian">Materi</div>
+<div class="ubin-grid">
+  <a class="ubin" href="belajar.html" data-gl="単"><span class="gl">単</span><span><b>Kosakata</b><small id="jmlkata">— kata</small></span></a>
+  <a class="ubin k" href="kanji-daftar.html" data-gl="漢"><span class="gl">漢</span><span><b>Kanji</b><small id="jmlkanji">— huruf</small></span></a>
+  <a class="ubin u" href="bunpou.html" data-gl="文"><span class="gl">文</span><span><b>Bunpou</b><small id="jmlbunpou">— pola</small></span></a>
+  <a class="ubin h" href="keigo.html" data-gl="敬"><span class="gl">敬</span><span><b>Keigo</b><small>敬語 · sopan santun</small></span></a>
+  <a class="ubin u" href="dokkai.html" data-gl="読"><span class="gl">読</span><span><b>Dokkai</b><small>bacaan + soal</small></span></a>
+  <a class="ubin" href="choukai.html" data-gl="聴"><span class="gl">聴</span><span><b>Choukai</b><small>audio + soal</small></span></a>
+</div>
 
-<div class="label" style="margin:16px 0 10px">Hari ini</div>
-<a class="baris" href="dokkai.html"><span class="ik">読</span>
-  <span><b>Dokkai</b><small>42 bacaan</small></span><span class="p">›</span></a>
-<a class="baris" href="choukai.html"><span class="ik h">聴</span>
-  <span><b>Choukai</b><small>42 latihan dengar</small></span><span class="p">›</span></a>
-<a class="baris" href="review.html"><span class="ik k">✓</span>
-  <span><b>Review</b><small>kata yang pernah salah</small></span><span class="p">›</span></a>
-<a class="baris" href="tryout.html"><span class="ik u">試</span>
+<div class="label bagian">Latihan &amp; ulang</div>
+<a class="baris" href="ondoku.html"><span class="ik h">音</span>
+  <span><b>Ondoku</b><small>baca keras teks dokkai</small></span><span class="p">›</span></a>
+<a class="baris" href="review.html"><span class="ik">復</span>
+  <span><b>Review kata</b><small id="jmlSalah">kata yang pernah salah</small></span><span class="p">›</span></a>
+<a class="baris" href="kanji-review.html"><span class="ik k">漢</span>
+  <span><b>Review kanji</b><small>ulang yang belum hafal</small></span><span class="p">›</span></a>
+<a class="baris" href="salah.html"><span class="ik u">×</span>
+  <span><b>Daftar kata salah</b><small>lihat semua sekaligus</small></span><span class="p">›</span></a>
+
+<div class="label bagian">Uji kemampuan</div>
+<a class="baris" href="tryout.html"><span class="ik">試</span>
   <span><b>Try out</b><small>25 soal · 25 menit</small></span><span class="p">›</span></a>
-<a class="baris" href="nilai.html"><span class="ik">評</span>
-  <span><b>Nilai</b><small>riwayat hasil</small></span><span class="p">›</span></a>
+<a class="baris" href="moshii.html"><span class="ik u">模</span>
+  <span><b>Moshi (模試)</b><small>40 soal · 40 menit</small></span><span class="p">›</span></a>
+<a class="baris" href="nilai.html"><span class="ik h">評</span>
+  <span><b>Nilai</b><small id="jmlNilai">riwayat hasil</small></span><span class="p">›</span></a>
 
 </div>
 
-<nav class="nav" style="--i:0">
-  <span class="nav-tanda"></span>
-  <a href="index.html" class="aktif"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg></span><em>Beranda</em></a>
-  <a href="belajar.html" class=""><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.6 4 4.8v13c3.5-.2 6 .2 8 1.7"/><path d="M12 6.5C14 5 16.5 4.6 20 4.8v13c-3.5-.2-6 .2-8 1.7"/><path d="M12 6.5v13"/></svg></span><em>Kosakata</em></a>
-  <a href="tryout.html" class=""><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span><em>Try out</em></a>
-  <a href="kanji-daftar.html" class=""><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8L12 4.2 20.5 8 12 11.8z" fill="currentColor" fill-opacity=".16"/><path d="M3.5 13L12 16.8 20.5 13"/><path d="M3.5 17.6L12 21.4 20.5 17.6"/></svg></span><em>Kanji</em></a>
-  <a href="bunpou.html" class=""><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.2-2.9-.5L4 20.8l1.2-3.5C4.1 15.9 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z" fill="currentColor" fill-opacity=".14"/><path d="M8.6 12h6.8M8.6 9.3h4.4"/></svg></span><em>Bunpou</em></a>
-</nav>
-
-<script src="../aset/tz.js?v=1"></script>
+<script src="../aset/tz.js?v=3"></script>
 <script>
 (async () => {
-  const k = await TZ.data('data.json');
-  const hafal = TZ.baca('hafal', {});
-  const n = Object.keys(hafal).length;
-  document.getElementById('hafal').textContent = n;
-  document.getElementById('jmlkata').textContent = k.length.toLocaleString('id') + ' kata';
-  document.getElementById('streak').textContent = TZ.baca('streak', 0);
-  const semuaHari = [...new Set(k.map(x => x.hari))].sort((a,b)=>a-b);
+  const [k, kn, bp] = await Promise.all([TZ.data('data.json'), TZ.data('kanji.json'), TZ.data('bunpou.json')]);
+  let tema = [];
+  try { tema = await TZ.data('tema.json'); } catch (e) {}
+  const $ = (id) => document.getElementById(id);
+  const hafal = Object.keys(TZ.baca('hafal', {})).length;
+  const kanjiHafal = Object.keys(TZ.baca('kanjiHafal', {})).length;
+  const salah = TZ.baca('salah', []).length;
+  const riwayat = TZ.baca('riwayat', []);
+  const semuaHari = [...new Set(k.map(x => x.hari))].sort((a, b) => a - b);
   const sampai = TZ.baca('hariTerakhir', semuaHari[0]);
-  document.getElementById('sapa').textContent = 'Hari ' + sampai;
-  document.getElementById('sub').textContent =
-    Math.min(100, Math.round(sampai / semuaHari[semuaHari.length-1] * 100)) + '% perjalanan N3';
-  const persen = Math.min(100, Math.round(n / k.length * 100));
-  document.getElementById('bar').style.width = persen + '%';
-  document.getElementById('progtxt').textContent = persen + '% kata dikuasai · ' +
-    (k.length - n) + ' lagi';
+  const t = tema.find(x => x.hari_ke === sampai);
+  const selesai = Object.keys(TZ.baca('selesaiHari', {})).length;
+
+  $('hafal').textContent = hafal.toLocaleString('id');
+  $('kanjiHafal').textContent = kanjiHafal;
+  $('streak').textContent = TZ.streak();
+  $('jmlkata').textContent = k.length.toLocaleString('id') + ' kata · ' + semuaHari.length + ' hari';
+  $('jmlkanji').textContent = kn.length + ' huruf';
+  $('jmlbunpou').textContent = bp.length + ' pola';
+  $('temaLabel').textContent = t ? 'Hari ini · ' + t.tema : 'Hari ini';
+  $('sapa').textContent = 'Hari ' + sampai;
+  $('sub').textContent = selesai + ' dari ' + semuaHari.length + ' hari selesai';
+  const persen = Math.min(100, Math.round(hafal / k.length * 100));
+  $('bar').style.width = persen + '%';
+  $('progtxt').textContent = persen + '% kata dikuasai · ' + (k.length - hafal).toLocaleString('id') + ' lagi';
+  $('tblReview').textContent = salah ? 'Review (' + salah + ')' : 'Review';
+  $('jmlSalah').textContent = salah ? salah + ' kata menunggu' : 'belum ada yang salah';
+  if (riwayat.length) {
+    const r = riwayat[riwayat.length - 1];
+    $('jmlNilai').textContent = riwayat.length + ' kuis · terakhir ' + r.persen + '%';
+  }
   kalender();
 })();
 
 function kalender() {
   const lg = TZ.logMenit();
   const hariIni = new Date();
-  const HARI = 21;
   const daftar = [];
-  for (let i = HARI - 1; i >= 0; i--) {
+  for (let i = 20; i >= 0; i--) {
     const d = new Date(hariIni);
     d.setDate(d.getDate() - i);
-    const k = d.toLocaleDateString('sv-SE');
-    daftar.push({ d, menit: Math.round(lg[k] || 0) });
+    daftar.push({ d, menit: Math.round(lg[d.toLocaleDateString('sv-SE')] || 0) });
   }
   const NAMA = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-  document.getElementById('strip').innerHTML = daftar.map((x) => {
-    const aktif = x.d.toDateString() === hariIni.toDateString();
-    const kelas = 'kal-hari' + (aktif ? ' aktif' : '') + (x.menit ? ' ada' : '');
-    const tanda = x.menit ? '<i class="kal-titik"></i>' : '';
-    return '<div class="' + kelas + '">' + tanda +
-      '<b>' + x.d.getDate() + '</b>' +
-      '<small>' + NAMA[x.d.getDay()] + '</small>' +
+  const strip = document.getElementById('strip');
+  strip.innerHTML = daftar.map((x, i) => {
+    const kelas = 'kal-hari' + (i === daftar.length - 1 ? ' aktif' : '') + (x.menit ? ' ada' : '');
+    return '<div class="' + kelas + '">' + (x.menit ? '<i class="kal-titik"></i>' : '') +
+      '<b>' + x.d.getDate() + '</b><small>' + NAMA[x.d.getDay()] + '</small>' +
       '<em>' + (x.menit ? x.menit + 'm' : '—') + '</em></div>';
   }).join('');
-  const strip = document.getElementById('strip');
   strip.scrollLeft = strip.scrollWidth;
-
   const totalMenit = daftar.reduce((a, x) => a + x.menit, 0);
   const hariAktif = daftar.filter((x) => x.menit > 0).length;
-  document.getElementById('totalJam').textContent = Math.round(totalMenit / 60);
+  document.getElementById('totalJam').textContent = (totalMenit / 60).toFixed(totalMenit < 600 ? 1 : 0).replace('.', ',');
   document.getElementById('totalHari').textContent = hariAktif;
   document.getElementById('rata').textContent = hariAktif ? Math.round(totalMenit / hariAktif) : 0;
 }

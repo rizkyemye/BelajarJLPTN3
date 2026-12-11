@@ -118,7 +118,7 @@ form.addEventListener('submit', async (e) => {
     }
 
     kabar('Akun dibuat. Mengalihkan…', 'ok');
-    location.replace(`${level}/index.html`);
+    location.replace('n3/index.html');   // hanya n3 yang punya halaman
 
   } catch (err) {
     kabar(terjemah(err));

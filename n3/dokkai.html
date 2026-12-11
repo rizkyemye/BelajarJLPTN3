@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3f6fb">
+<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <title>Dokkai · 日本語 N3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../ikon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#3b5bff">
-<link rel="stylesheet" href="../aset/tz.css?v=1">
+<link rel="stylesheet" href="../aset/tz.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -26,7 +25,7 @@
 
 </div>
 
-<script src="../aset/tz.js?v=1"></script>
+<script src="../aset/tz.js?v=3"></script>
 <script>
 let semua = [], aktif = null, hariAktif = 0;
 
@@ -43,6 +42,7 @@ function pilihHari(h) {
   hariAktif = h;
   [...document.querySelectorAll('#hari button')].forEach(b =>
     b.classList.toggle('aktif', b.textContent === 'Hari ' + h));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
   gambar();
 }
 
@@ -51,7 +51,7 @@ function gambar() {
   document.getElementById('isi').innerHTML = d.map((x, i) => `
 <div class="kartu">
   <div class="label">${TZ.esc(x.tema || 'Dokkai')}</div>
-  <div style="font-size:17px;font-weight:600;margin:6px 0">${TZ.esc(x.judul_jp || '')}</div>
+  <div class="tanya" style="margin:6px 0 2px">${TZ.esc(x.judul_jp || '')}</div>
   <div class="sub">${TZ.esc(x.judul_id || '')}</div>
   <div class="contoh" style="margin-top:14px;font-size:14.5px">${TZ.esc(x.teks_jp || '')}</div>
   <div class="kecil" style="margin-top:10px">${TZ.esc(x.teks_id || '')}</div>
@@ -68,8 +68,8 @@ function gambarSoal(x, i) {
   const daftar = Array.isArray(soal) ? soal : [soal];
   el.innerHTML = daftar.map((s, j) => {
     const opsi = (s.opsi || s.pilihan || []).map((o, k) =>
-      `<button class="opsi" onclick="cek(this, ${k}, ${s.jawaban})">${TZ.esc(o)}</button>`).join('');
-    return `<div style="margin-bottom:12px"><div style="font-size:14px;font-weight:600">
+      `<button class="opsi" onclick="cek(this, ${k}, ${s.benar ?? s.jawaban})">${TZ.esc(o)}</button>`).join('');
+    return `<div style="margin-bottom:12px"><div style="font-size:15px;font-weight:700;margin-top:6px">
       ${j+1}. ${TZ.esc(s.tanya || s.pertanyaan || '')}</div>${opsi}</div>`;
   }).join('');
 }
@@ -78,7 +78,7 @@ function cek(tombol, k, benar) {
   const semua = tombol.parentNode.querySelectorAll('.opsi');
   semua.forEach(b => b.disabled = true);
   if (k === benar) tombol.classList.add('benar');
-  else { tombol.classList.add('salah'); semua[benar].classList.add('benar'); }
+  else { tombol.classList.add('salah'); if (semua[benar]) semua[benar].classList.add('benar'); }
 }
 </script>
 </body>
